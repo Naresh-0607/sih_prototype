@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>High-Risk Villages</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8; /* light blue background */
+            color: #1a1a1a;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #1e3a8a; /* dark blue */
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e3a8a;
+            margin-top: 20px;
+        }
+
+        ul {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 0;
+            list-style-type: none;
+        }
+
+        li {
+            background-color: white;
+            margin-bottom: 10px;
+            padding: 15px 20px;
+            border-left: 5px solid #1e3a8a;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-radius: 5px;
+        }
+
+        li:nth-child(odd) {
+            background-color: #e6f0ff; /* light blue alternate */
+        }
+
+        .no-village {
+            text-align: center;
+            color: #555;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>High-Risk Villages Report</h1>
+    </header>
+    <ul>
+      {% for village in high_risk_villages %}
+        <li>{{ village.village }} - Max Cases: {{ village.max_cases }}, Total Cases: {{ village.total_cases }}</li>
+      {% empty %}
+        <li class="no-village">No high-risk villages found</li>
+      {% endfor %}
+    </ul>
+</body>
+</html>

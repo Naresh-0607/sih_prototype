@@ -1,7 +1,7 @@
 from django.urls import path
-from .views import dashboard
+from .views import dashboard, high_risk
 
 urlpatterns = [
-    
-    path('dashboard/', dashboard, name='dashboard'),  # Home page shows the dashboard
+    path('highRisk/', high_risk, name='high_risk'),
+    path('dashboard/', dashboard, name='dashboard'), 
 ]

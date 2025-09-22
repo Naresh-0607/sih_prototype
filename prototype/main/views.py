@@ -23,6 +23,26 @@ def predict_risk(features):
     return None
 
 @login_required
+def high_risk(request):
+    # Fetch all High-risk villages
+    high_risk_villages = Report.objects.filter(risk__iexact='High')
+
+    # Print to console
+    if high_risk_villages.exists():
+        print("High-risk villages:")
+        for report in high_risk_villages:
+            print(f"- {report.village} | Max Cases: {report.max_cases}, Total Cases: {report.total_cases}")
+    else:
+        print("No High-risk villages found")
+
+    # Optionally, send data to template to display on webpage
+    context = {
+        'high_risk_villages': high_risk_villages
+    }
+
+    return render(request, 'main/high_risk.html', context)
+
+@login_required
 def dashboard(request):
     reports = Report.objects.all()
 
@@ -39,7 +59,6 @@ def dashboard(request):
             'risk': r.risk,
             'lat': r.lat,
             'lon': r.lon,
-            'predicted_risk': prediction
         })
 
     # --- Pie Chart: Risk distribution ---
