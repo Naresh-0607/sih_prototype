@@ -6,29 +6,62 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            margin: 20px;
+            margin: 0;
+            background-color: #f0f4f8;
         }
 
-        h1, h2 {
-            text-align: center;
+        /* Navbar */
+        .navbar {
+            background-color: #1e3a8a;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            color: white;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            background-color: #3b5bb5;
+            border-radius: 4px;
+        }
+
+        .navbar .logo {
+            font-size: 20px;
+            font-weight: bold;
         }
 
         .charts-wrapper {
             display: flex;
             justify-content: space-around;
             flex-wrap: wrap;
-            margin-bottom: 40px;
+            margin: 20px;
         }
 
         .chart-container {
             width: 45%;
             height: 300px;
+            margin-bottom: 30px;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #1e3a8a;
         }
 
         table {
             width: 90%;
             margin: 0 auto 40px auto;
             border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
 
         table, th, td {
@@ -41,7 +74,7 @@
         }
 
         th {
-            background-color: #f2f2f2;
+            background-color: #e6f0ff;
         }
 
         @media(max-width: 800px){
@@ -51,12 +84,23 @@
             }
             .chart-container {
                 width: 90%;
-                margin-bottom: 20px;
             }
         }
     </style>
 </head>
 <body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="logo">Health Dashboard</div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Reports</a>
+            <a href="{% url 'high_risk' %}">High Risk</a>
+            <a href="#">Settings</a>
+        </div>
+    </div>
+
     <h1>Dashboard</h1>
 
     <div class="charts-wrapper">
@@ -72,9 +116,6 @@
             <canvas id="casesChart"></canvas>
         </div>
     </div>
-    <br>
-    <br>
-    <br>
 
     <!-- Data Table -->
     <h2>Report Data</h2>
