@@ -1,82 +1,164 @@
-{% extends "main/base.html" %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
 
-{% block title %}Dashboard | HealthTrack{% endblock %}
+        h1, h2 {
+            text-align: center;
+        }
 
-{% block content %}
-  <div class="mb-8">
-    <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Dashboard</h2>
-    <p class="text-gray-500 dark:text-gray-400">Overview of health metrics and trends.</p>
-  </div>
+        .charts-wrapper {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
 
-  <!-- Stats -->
-  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-    <div class="rounded-lg bg-white dark:bg-background-dark/50 p-6 shadow-sm">
-      <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Total Reports</p>
-      <p class="mt-1 text-3xl font-bold text-gray-900 dark:text-white">1,234</p>
-      <p class="mt-2 text-sm font-medium text-green-500">+12% from last month</p>
-    </div>
-    <div class="rounded-lg bg-white dark:bg-background-dark/50 p-6 shadow-sm">
-      <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Flagged Villages</p>
-      <p class="mt-1 text-3xl font-bold text-gray-900 dark:text-white">56</p>
-      <p class="mt-2 text-sm font-medium text-red-500">-5% from last month</p>
-    </div>
-    <div class="rounded-lg bg-white dark:bg-background-dark/50 p-6 shadow-sm">
-      <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Active Outbreaks</p>
-      <p class="mt-1 text-3xl font-bold text-gray-900 dark:text-white">3</p>
-      <p class="mt-2 text-sm font-medium text-green-500">+20% from last month</p>
-    </div>
-  </div>
+        .chart-container {
+            width: 45%;
+            height: 300px;
+        }
 
-  <!-- GIS Heatmap + Trends -->
-  <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-3">
-    <div class="lg:col-span-2">
-      <h3 class="mb-4 text-xl font-bold text-gray-900 dark:text-white">GIS Heatmap</h3>
-      <div class="relative min-h-[400px] w-full rounded-lg bg-cover bg-center shadow-sm"
-           style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD4hx-tIlafAk3mDaXq1BTQwNiM7-VPVWJTcchQaOspurqnGS7nMAgTMIhTesPOdfaJgTuYVbqe8ftio-aeserScD5Q9NEJQztFOms0rLc6jcFbdPvIWNPdoEXVe-oY0IkS2gjyEUAkbXXKR47rxiDxYNRXVKpjhj2PKlj88oK2vi69tMonbblWCzpIJAkA8PseswbKPH68CiHZ7CBVcRKGqdVUlCpp7QdbnHqA711M7twAwg12vRhkD5ww5KdRKZuncPyVYA6gcB0");'>
-        <div class="absolute top-4 left-4 w-full max-w-xs">
-          <div class="relative">
-            <span class="material-symbols-outlined pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-gray-400">search</span>
-            <input class="w-full rounded-full border-0 bg-white/80 py-2 pl-10 pr-4 text-gray-900 placeholder-gray-500 shadow-md backdrop-blur-sm focus:ring-2 focus:ring-primary"
-                   placeholder="Search for a location" type="text"/>
-          </div>
-        </div>
-      </div>
-    </div>
+        table {
+            width: 90%;
+            margin: 0 auto 40px auto;
+            border-collapse: collapse;
+        }
 
-    <div class="lg:col-span-1">
-      <h3 class="mb-4 text-xl font-bold text-gray-900 dark:text-white">Trends</h3>
-      <div class="rounded-lg bg-white dark:bg-background-dark/50 p-6 shadow-sm">
-        <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Cases by Disease</p>
-        <p class="mt-1 text-3xl font-bold text-gray-900 dark:text-white">+15%</p>
-        <div class="mt-2 flex items-center gap-1 text-sm">
-          <p class="text-gray-500 dark:text-gray-400">Last 30 Days</p>
-        </div>
-      </div>
-    </div>
-  </div>
+        table, th, td {
+            border: 1px solid #ccc;
+        }
 
-  <!-- Alerts -->
-  <div class="mt-8">
-    <h3 class="mb-4 text-xl font-bold text-gray-900 dark:text-white">Alerts</h3>
-    <div class="space-y-4">
-      <div class="flex items-center gap-4 rounded-lg bg-white dark:bg-background-dark/50 p-4 shadow-sm">
-        <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary">
-          <span class="material-symbols-outlined">location_on</span>
+        th, td {
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        @media(max-width: 800px){
+            .charts-wrapper {
+                flex-direction: column;
+                align-items: center;
+            }
+            .chart-container {
+                width: 90%;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Dashboard</h1>
+
+    <div class="charts-wrapper">
+        <!-- Pie Chart -->
+        <div class="chart-container">
+            <h2>Risk Distribution</h2>
+            <canvas id="riskChart"></canvas>
         </div>
-        <div class="flex-1">
-          <p class="font-medium text-gray-900 dark:text-white">Outbreak Detected</p>
-          <p class="text-sm text-gray-500 dark:text-gray-400">Village A</p>
+
+        <!-- Bar Chart -->
+        <div class="chart-container">
+            <h2>Total Cases per Village</h2>
+            <canvas id="casesChart"></canvas>
         </div>
-      </div>
-      <div class="flex items-center gap-4 rounded-lg bg-white dark:bg-background-dark/50 p-4 shadow-sm">
-        <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary">
-          <span class="material-symbols-outlined">monitoring</span>
-        </div>
-        <div class="flex-1">
-          <p class="font-medium text-gray-900 dark:text-white">High Case Count</p>
-          <p class="text-sm text-gray-500 dark:text-gray-400">Village B</p>
-        </div>
-      </div>
     </div>
-  </div>
-{% endblock %}
+    <br>
+    <br>
+    <br>
+
+    <!-- Data Table -->
+    <h2>Report Data</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Village</th>
+                <th>Mean Prob</th>
+                <th>Max Cases</th>
+                <th>Total Cases</th>
+                <th>Risk</th>
+                <th>Predicted Risk</th>
+                <th>Latitude</th>
+                <th>Longitude</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in reports %}
+            <tr>
+                <td>{{ r.village }}</td>
+                <td>{{ r.mean_prob }}</td>
+                <td>{{ r.max_cases }}</td>
+                <td>{{ r.total_cases }}</td>
+                <td>{{ r.risk }}</td>
+                <td>{{ r.predicted_risk }}</td>
+                <td>{{ r.lat }}</td>
+                <td>{{ r.lon }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <script>
+        // Pie Chart
+        const ctxRisk = document.getElementById('riskChart').getContext('2d');
+        new Chart(ctxRisk, {
+            type: 'pie',
+            data: {
+                labels: {{ risk_labels|safe }},
+                datasets: [{
+                    data: {{ risk_counts|safe }},
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.7)',
+                        'rgba(54, 162, 235, 0.7)',
+                        'rgba(255, 206, 86, 0.7)',
+                        'rgba(75, 192, 192, 0.7)',
+                        'rgba(153, 102, 255, 0.7)'
+                    ],
+                    borderColor: 'rgba(255, 255, 255, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // Bar Chart
+        const ctxCases = document.getElementById('casesChart').getContext('2d');
+        new Chart(ctxCases, {
+            type: 'bar',
+            data: {
+                labels: {{ village_labels|safe }},
+                datasets: [{
+                    label: 'Total Cases',
+                    data: {{ village_cases|safe }},
+                    backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: true }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
