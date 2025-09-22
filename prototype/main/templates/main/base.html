@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>{% block title %}HealthTrack{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#2563eb",
+              "background-light": "#f0f5ff",
+              "background-dark": "#1e293b",
+            },
+            fontFamily: {
+              display: ["Inter"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+  </script>
+  <style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+      .dark .dark-mode-fill { display: block; }
+      .light-mode-fill { display: block; }
+      .dark .light-mode-fill { display: none; }
+      .dark-mode-fill { display: none; }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200">
+<div class="flex h-screen flex-col">
+
+  <!-- Header / Navbar -->
+  <header class="flex items-center justify-between border-b border-primary/20 px-6 py-3">
+    <div class="flex items-center gap-4">
+      <div class="text-primary">
+        <svg class="h-8 w-8" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <path d="M47.2426 24L24 47.2426L0.757355 24L24 0.757355L47.2426 24ZM12.2426 21H35.7574L24 9.24264L12.2426 21Z"
+                fill="currentColor"></path>
+        </svg>
+      </div>
+      <h1 class="text-xl font-bold text-gray-900 dark:text-white">
+        Smart Community Health &amp; Water Safety
+      </h1>
+    </div>
+    <nav class="hidden items-center gap-6 md:flex">
+      <a class="text-sm font-medium text-gray-900 dark:text-white hover:text-primary" href="{% url 'dashboard' %}">Dashboard</a>
+      <a class="text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-primary" href="#">Reports</a>
+      <a class="text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-primary" href="#">Analytics</a>
+      <a class="text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-primary" href="#">Settings</a>
+    </nav>
+    <div class="flex items-center gap-4">
+      <button class="material-symbols-outlined text-gray-500 dark:text-gray-400">notifications</button>
+      <div class="h-10 w-10 rounded-full bg-cover bg-center"
+           style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAV92RFRwTYAefcUx-MC1RiSOVlcc6MKe56cn3tHbGhiEEc0mVv7_fQj2DH-Y0pTedofWYazmSb0QhdN9UYhFc69HU6Fqogmd04pHe2JBKXBRBeJKd5O7u17A5jqlPwghrvUhUvKWsBbag_KCqKCRstJoOOA5_w7-gcCJUq6hha_1XQY-mj6Gy7_dA7FeAmmZOy5UjM4SYG54iXwRyzNqSQ8ILRaCUjebdHFlaWM7e5HM9fRdQgCQT0lYVSgY_SnrFu_C82WAM4XGM");'>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main content block -->
+  <main class="flex-1 overflow-y-auto p-6 lg:p-8">
+    <div class="mx-auto max-w-7xl">
+      {% block content %}
+      {% endblock %}
+    </div>
+  </main>
+
+</div>
+</body>
+</html>
