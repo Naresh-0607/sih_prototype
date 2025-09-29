@@ -22,7 +22,7 @@ def predict_risk(features):
             return None
     return None
 
-@login_required
+
 def high_risk(request):
     # Fetch all High-risk villages
     high_risk_villages = Report.objects.filter(risk__iexact='High')
@@ -42,7 +42,7 @@ def high_risk(request):
 
     return render(request, 'main/high_risk.html', context)
 
-@login_required
+
 def dashboard(request):
     reports = Report.objects.all()
 
